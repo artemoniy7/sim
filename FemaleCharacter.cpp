@@ -959,7 +959,8 @@ AgeRestrictions FemaleCharacter::getAgeRestrictions() const {
 }
 
 const ZoneParameters& FemaleCharacter::getZoneParams(FemaleZone zone) const {
-    static ZoneParameters empty;
+    // Используем статическую локальную переменную, которая инициализируется один раз
+    static ZoneParameters empty = ZoneParameters();
     auto it = zones.find(zone);
     if (it != zones.end()) {
         return it->second;
